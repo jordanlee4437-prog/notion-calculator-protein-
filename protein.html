@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>단백질 음식 데이터베이스</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+h1{
+text-align:center;
+}
+
+#search{
+width:320px;
+padding:10px;
+margin:20px auto;
+display:block;
+font-size:16px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#2f3640;
+color:white;
+}
+
+tr:hover{
+background:#f1f2f6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🥩 단백질 음식 데이터베이스 (100g 기준)</h1>
+
+<input type="text" id="search" placeholder="음식 검색..." onkeyup="searchFood()">
+
+<table id="foodTable">
+
+<tr>
+<th>음식</th>
+<th>단백질(g)</th>
+<th>탄수화물(g)</th>
+<th>지방(g)</th>
+<th>칼로리</th>
+</tr>
+
+</table>
+
+<script>
+
+const foods = [
+
+["참치",29,0,1,132],
+["닭가슴살",27,0,3.6,165],
+["소고기 안심",26,0,15,250],
+["돼지고기 안심",26,0,3.5,143],
+["연어",25,0,13,208],
+["소고기 등심",25,0,20,271],
+["대구",24,0,0.7,105],
+["새우",24,0.2,0.3,99],
+["소고기 채끝",24,0,18,260],
+["칠면조",24,0,2,135],
+["닭다리살",23,0,8,209],
+["오리 가슴살",22,0,5,190],
+["돼지고기 목살",22,0,20,280],
+["양고기",21,0,20,294],
+["게",20,0,1.5,97],
+["랍스터",19,0,0.9,89],
+["오징어",18,3,1.4,92],
+["돼지고기 항정살",18,0,41,520],
+["문어",17,4,1,82],
+["돼지고기 삼겹살",17,0,37,518],
+
+["계란 프라이",13,1,11,196],
+["삶은 계란",13,1,11,155],
+["스크램블 에그",12,1,10,180],
+
+["우유",3.4,5,1,60],
+["그릭요거트",10,3,0.4,59],
+["치즈",25,1,33,402],
+["모짜렐라 치즈",22,3,22,300],
+["체다치즈",25,1.3,33,403],
+
+["두부",8,2,4,76],
+["순두부",6,1.5,3,55],
+["콩",9,16,0.5,127],
+["검은콩",21,63,1.4,339],
+["렌틸콩",9,20,0.4,116],
+["병아리콩",19,61,6,364],
+
+["아몬드",21,22,49,579],
+["땅콩",26,16,49,567],
+["캐슈넛",18,30,44,553],
+["호두",15,14,65,654],
+["피스타치오",20,28,45,562],
+
+["명태",19,0,1,105],
+["고등어",20,0,13,205],
+["꽁치",20,0,15,230],
+["갈치",18,0,12,188],
+["광어",18,0,2,97],
+["도미",20,0,4,128],
+["방어",22,0,15,240],
+["청어",20,0,18,250],
+
+["바지락",14,3,0.8,74],
+["홍합",12,7,2,86],
+["가리비",12,5,0.8,88],
+["전복",17,5,0.8,105],
+["꽃게",19,0,1.5,97],
+["대게",20,0,1,97],
+["킹크랩",19,0,1,95],
+["가재",19,0,1,90],
+
+["햄",18,2,15,230],
+["베이컨",12,1,42,458],
+["소시지",16,2,27,301],
+["살라미",22,1,33,407],
+
+["닭간",24,1,5,167],
+["소간",20,5,3,135],
+["돼지간",21,3,4,165],
+
+["참치캔",26,0,1,120],
+["연어캔",25,0,13,208],
+
+["단백질 파우더",80,5,3,390]
+
+];
+
+foods.sort((a,b)=>b[1]-a[1]);
+
+const table=document.getElementById("foodTable");
+
+foods.forEach(food=>{
+
+let row=table.insertRow();
+
+row.insertCell(0).innerText=food[0];
+row.insertCell(1).innerText=food[1];
+row.insertCell(2).innerText=food[2];
+row.insertCell(3).innerText=food[3];
+row.insertCell(4).innerText=food[4];
+
+});
+
+function searchFood(){
+
+let input=document.getElementById("search").value.toLowerCase();
+let tr=table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+
+let td=tr[i].getElementsByTagName("td")[0];
+
+if(td){
+
+let txt=td.textContent||td.innerText;
+
+if(txt.toLowerCase().indexOf(input)>-1){
+tr[i].style.display="";
+}else{
+tr[i].style.display="none";
+}
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+  
